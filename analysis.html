@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5c84c" />
+    <title>自己分析 | 600選暗記アプリ</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+  </head>
+  <body>
+    <div id="analysisApp" class="analysis-page hidden">
+      <header class="topbar analysis-topbar">
+        <a class="brand" href="index.html"
+          ><span class="brandmark">✳</span
+          ><span>600選暗記アプリ<small>SELF ANALYSIS</small></span></a
+        >
+        <nav class="analysis-nav">
+          <span id="analysisUserName" class="username"></span
+          ><a id="analysisBackLink" class="app-nav-link" href="index.html">学習画面へ戻る</a
+          ><a id="analysisMyPageLink" class="btn secondary small" href="mypage.html"
+            >名前・パスワード変更</a
+          ><button id="analysisLogout" class="btn secondary small">
+            ログアウト
+          </button>
+        </nav>
+      </header>
+      <main class="analysis-main">
+        <section class="analysis-intro">
+          <div class="eyebrow">YOUR LEARNING PATTERNS</div>
+          <h1>自己分析</h1>
+          <p>過去の解答を3つの観点から振り返り、次に練習する内容を見つけます。</p>
+        </section>
+        <section class="card analysis-start-card">
+          <div>
+            <h2>あなたの解答をAIで振り返る</h2>
+            <p>
+              直近30件の解答から分析を行います。右のボタンを押して、開始しましょう。
+            </p>
+          </div>
+          <button id="runAnalysis" class="btn primary">
+            AIでの分析を開始する　→
+          </button>
+        </section>
+        <div
+          id="analysisStatus"
+          class="analysis-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <section id="analysisReport" class="analysis-report hidden" aria-live="polite"></section>
+      </main>
+      <footer>🄫鶴丸高校放送部</footer>
+    </div>
+    <script src="js/self-analysis.js"></script>
+  </body>
+</html>
