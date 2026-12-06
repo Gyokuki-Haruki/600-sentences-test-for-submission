@@ -1,6 +1,21 @@
 const $ = (s) => document.querySelector(s),
   $$ = (s) => document.querySelectorAll(s);
 const cfg = window.APP_CONFIG || {};
+const surveyButton = $("#surveyButton");
+if (surveyButton) {
+  try {
+    const surveyUrl = new URL(cfg.SURVEY_URL);
+    if (surveyUrl.protocol === "https:") {
+      surveyButton.href = surveyUrl.href;
+      surveyButton.target = "_blank";
+      surveyButton.rel = "noopener noreferrer";
+      surveyButton.removeAttribute("aria-disabled");
+      surveyButton.textContent = "アンケートに回答する　→";
+    }
+  } catch {
+    surveyButton.textContent = "アンケートリンクを利用できません";
+  }
+}
 const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
 const client =
   configured && window.supabase
