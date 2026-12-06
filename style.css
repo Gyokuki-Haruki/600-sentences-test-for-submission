@@ -1973,7 +1973,6 @@ footer {
 /* ホーム表示時のみPC・タブレットでビューポート内に固定 */
 @media (min-width: 801px) {
   #appShell:has(#homeView.active) {
-    height: 100dvh;
     overflow: hidden;
   }
 
@@ -2835,6 +2834,48 @@ html {
 .legend-correct { background: #65a878; }
 .legend-review { background: #e58b70; }
 .legend-unanswered { background: #d6d2c7; }
+
+/* 利用期限とアンケート */
+.service-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid #ecd98e;
+  border-radius: 16px;
+  background: #fff9df;
+}
+.service-notice p { margin: 0; color: var(--ink); }
+.service-notice strong { color: #8a6400; }
+.survey-button { flex: none; text-decoration: none; }
+.service-notice .survey-button[aria-disabled="true"] {
+  opacity: .65;
+  pointer-events: none;
+}
+.service-ended-body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 10% 0%, #fff3be, transparent 42%), var(--canvas);
+}
+.service-ended-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.service-ended-card { width: min(100%, 560px); }
+.service-ended-message { color: var(--muted); line-height: 1.8; }
+
+@media (max-width: 560px) {
+  .service-notice { 
+    align-items: stretch; 
+    flex-direction: column; 
+    padding: 16px;
+    margin-top: 10px; 
+  }
+  .service-notice .survey-button { width: 100%; }
+}
 
 /* レスポンシブ対応（スマホ表示） */
 @media (max-width: 560px) {
